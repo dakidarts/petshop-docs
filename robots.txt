@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://petshop.dakidarts.com/sitemap.xml
