@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Distribution — PetShop documentation</title>
-<meta name="description" content="Build Dakidarts®, Codester and demo archives from one source tree, publish signed releases and update PetShop safely.">
+<meta name="description" content="Build the Dakidarts® and Codester editions from one source tree, use PETSHOP_ENV=demo for previews, and publish signed releases safely.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://petshop.dakidarts.com/distribution.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PetShop">
 <meta property="og:title" content="Distribution">
-<meta property="og:description" content="Build Dakidarts®, Codester and demo archives from one source tree, publish signed releases and update PetShop safely.">
+<meta property="og:description" content="Build the Dakidarts® and Codester editions from one source tree, use PETSHOP_ENV=demo for previews, and publish signed releases safely.">
 <meta property="og:url" content="https://petshop.dakidarts.com/distribution.html">
 <meta property="og:image" content="https://petshop.dakidarts.com/assets/storefront-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -66,12 +66,12 @@
 <article class="docs-article" id="content">
 <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Operate</span></div>
 <h1>Distribution</h1>
-<p class="lede">PetShop has one source checkout and three distribution contracts. The source checkout is the Dakidarts® edition.</p><h2>Source release</h2><pre><code>python manage.py build_release --preflight
-# dist/petshop-1.0.0-dakidarts.zip</code></pre><p>The source release packages tracked files only, excludes secrets/databases/media/staticfiles, and adds a release manifest.</p><h2>Edition archives</h2><pre><code>python scripts/build_distribution.py --edition all --version 1.0.0
+<p class="lede">PetShop has one source checkout, two buyer editions and a read-only demo environment. The source checkout is the Dakidarts® edition.</p><h2>Source release</h2><pre><code>python manage.py build_release --preflight
+# dist/petshop-1.0.0-dakidarts.zip</code></pre><p>The source release packages tracked files only, excludes secrets/databases/media/staticfiles, and adds a release manifest.</p><h2>Edition archives</h2><pre><code>python scripts/build_distribution.py --edition dakidarts --version 1.0.0
+python scripts/build_distribution.py --edition codester --version 1.0.0
 
 # dist/petshop-dakidarts-1.0.0.zip
-# dist/petshop-codester-1.0.0.zip
-# dist/petshop-demo-1.0.0.zip</code></pre><ul><li>Dakidarts® keeps the licensing app and enforces LicenseHub.</li><li>Codester removes the licensing app, activation template and validation command; the runtime lock is absent.</li><li>Demo removes licensing and boots with read-only middleware.</li><li>Each archive is scanned for personal paths, secrets and forbidden licensing references, then checked with <code>manage.py check</code>.</li><li>The generated documentation site is included when available.</li></ul><h2>Release manifest</h2>
+# dist/petshop-codester-1.0.0.zip</code></pre><ul><li>Dakidarts® keeps the licensing app and writes a locked marker with mandatory LicenseHub enforcement, a pinned hub URL and domain binding.</li><li>Codester removes the licensing app, activation template and validation command; the Codester marketplace licence still applies.</li><li>Demo is not a buyer archive. Use <code>PETSHOP_ENV=demo</code> for a read-only hosted preview of either codebase.</li><li>Each archive is scanned for personal paths, secrets and forbidden licensing references, then checked with <code>manage.py check</code>.</li><li>The builder refuses a Dakidarts archive unless the locked enforcement marker and HTTPS hub URL are present.</li></ul><h2>Release manifest</h2>
 <p>Dakidarts® deliveries use the LicenseHub release contract rather than a public download folder. The manifest is tied to the license and contains the version, download URL, SHA-256 checksum, notes and published date.</p>
 <pre><code>POST {hub}/api/licensing/v1/release/
 {
@@ -89,9 +89,9 @@ response.release = {
   &quot;checksum_sha256&quot;: &quot;...&quot;,
   &quot;notes&quot;: &quot;...&quot;,
   &quot;published_at&quot;: &quot;2026-12-01T09:00:00Z&quot;
-}</code></pre><h2>Update path by edition</h2><div class="table-wrap"><table><thead><tr><th>Edition</th><th>Update path</th></tr></thead><tbody><tr><td><code>dakidarts</code></td><td>Studio → Updates checks LicenseHub, verifies the checksum, backs up, applies, migrates, collects static and optionally restarts.</td></tr><tr><td><code>codester</code></td><td>Download the marketplace ZIP, back up database and media, replace application files, run migrate and collectstatic, restart.</td></tr><tr><td><code>demo</code></td><td>Rebuild from the current source and reseed. The demo is read-only and not a production update target.</td></tr></tbody></table></div><h2>Publishing a release</h2><ol><li>Update <code>PETSHOP_VERSION</code> and the release notes in the product source.</li><li>Run migrations, the full test suite, preflight and the static prototype build.</li><li>Build the clean source archive and the edition archives.</li><li>Upload the Dakidarts® archive to LicenseHub and publish the manifest with its SHA-256 checksum.</li><li>Install the release on a staging copy and exercise checkout, booking, support and email.</li><li>Publish the documentation site and announce the release with migration notes.</li></ol><h2>Checksums</h2><pre><code>shasum -a 256 dist/petshop-1.1.0-dakidarts.zip
+}</code></pre><h2>Update path by edition</h2><div class="table-wrap"><table><thead><tr><th>Edition</th><th>Update path</th></tr></thead><tbody><tr><td><code>dakidarts</code></td><td>Studio → Updates checks LicenseHub, verifies the checksum, backs up, applies, migrates, collects static and optionally restarts.</td></tr><tr><td><code>codester</code></td><td>Download the marketplace ZIP, back up database and media, replace application files, run migrate and collectstatic, restart.</td></tr><tr><td><code>PETSHOP_ENV=demo</code></td><td>Read-only environment; rebuild from source and reseed. Never a production update target.</td></tr></tbody></table></div><h2>Publishing a release</h2><ol><li>Update <code>PETSHOP_VERSION</code> and the release notes in the product source.</li><li>Run migrations, the full test suite, preflight and the static prototype build.</li><li>Build the clean source archive and the edition archives.</li><li>Upload the Dakidarts® archive to LicenseHub and publish the manifest with its SHA-256 checksum.</li><li>Install the release on a staging copy and exercise checkout, booking, support and email.</li><li>Publish the documentation site and announce the release with migration notes.</li></ol><h2>Checksums</h2><pre><code>shasum -a 256 dist/petshop-1.1.0-dakidarts.zip
 # publish the 64-character digest in the release manifest</code></pre><p>A wrong checksum is a hard stop. The console never extracts or copies an archive whose digest does not match the manifest.</p><h2>Documentation repository</h2>
-<p><code>documentations/</code> is its own Git repository. It is ignored by the application repository. Publish it at <a href="https://petshop.dakidarts.com">https://petshop.dakidarts.com</a> from a static host (Cloudflare Pages or equivalent).</p><h2>Publisher checklist</h2><ol><li>Run the full QA checklist and preflight.</li><li>Set the target edition and confirm activation/gate behavior.</li><li>Remove `.env`, databases, media and demo accounts.</li><li>Build the zip and verify install, migrate, seed and one transaction.</li><li>Publish the documentation site and the live demo separately from buyer archives.</li></ol>
+<p><code>documentations/</code> is its own Git repository. It is ignored by the application repository. Publish it at <a href="https://petshop.dakidarts.com">https://petshop.dakidarts.com</a> from a static host (Cloudflare Pages or equivalent).</p><h2>Publisher checklist</h2><ol><li>Run the full QA checklist and preflight.</li><li>Build the target edition and confirm the Dakidarts marker or the absence of the Codester client.</li><li>Remove `.env`, databases, media and demo accounts.</li><li>Build the zip and verify install, migrate, seed and one transaction.</li><li>Publish the documentation site and the live demo separately from buyer archives.</li></ol>
 <div class="pager"><a href="overview.html"><span>Start here</span>Overview</a><a href="deployment.html"><span>Operate</span>Deployment →</a></div>
 </article>
 </div>
