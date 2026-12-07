@@ -12,12 +12,18 @@
 <meta property="og:title" content="Commerce &amp; payments">
 <meta property="og:description" content="Configure products, checkout, Stripe, PayPal, Flutterwave, webhooks, refunds, receipts and stock-aware fulfilment.">
 <meta property="og:url" content="https://petshop.dakidarts.com/commerce.html">
-<meta property="og:image" content="https://petshop.dakidarts.com/assets/preview.jpg">
+<meta property="og:image" content="https://petshop.dakidarts.com/assets/storefront-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#007a55">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#344f1d">
+<link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="shortcut icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon" sizes="any">
+<link rel="apple-touch-icon" href="assets/petshop-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
 <script>try{var t=localStorage.getItem('petshop-docs-theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
-<link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="assets/docs.css?v=4">
 </head>
 <body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -25,8 +31,8 @@
   <div class="topbar-inner">
     <button class="mobile-nav-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
     <a class="brand" href="index.html" aria-label="PetShop documentation home">
-      <img class="brand-logo brand-logo--light" src="assets/logo.svg" alt="PetShop" width="205" height="64">
-      <img class="brand-logo brand-logo--dark" src="assets/logo.svg" alt="" aria-hidden="true" width="205" height="64">
+      <img class="brand-mark" src="assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-word">PetShop</span>
       <span class="brand-docs">Documentation</span>
     </a>
     <nav class="topnav" aria-label="Primary">
@@ -46,7 +52,7 @@
 <aside class="docs-side" id="docsNav" aria-label="Documentation navigation">
   <div class="side-head"><span>Manual</span><button class="side-close" type="button" data-nav-close aria-label="Close documentation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
   <button class="side-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Search the manual</span><kbd>⌘K</kbd></button>
-  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html" class="is-active">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html">Reference</a></div></nav>
+  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html" class="is-active">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">One-click updates</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html">Reference</a></div></nav>
   <div class="side-card">
     <span class="side-card-kicker">Live product</span>
     <strong>Walk the full studio.</strong>
@@ -64,11 +70,11 @@
 <p class="lede">Commerce is server-side from basket to collection or delivery. Card data never touches the PetShop server.</p>
 <h2>Checkout flow</h2><pre><code>Product page → Add to basket
 → Cart (delivery method, coupon)
-→ Checkout form (buyer, pickup or delivery address, terms)
+→ Checkout form (buyer, pickup or delivery address, shipping method, terms)
 → Order and OrderItem created with UUID and order number
 → Hosted provider checkout, or pay in store
 → Browser return and/or signed webhook verification
-→ Order.mark_paid() → stock decrement → receipt</code></pre><h2>Providers</h2><div class="table-wrap"><table><thead><tr><th>Provider</th><th>Contract</th></tr></thead><tbody><tr><td>Stripe</td><td>Checkout Session, secret key, webhook signing secret, refunds</td></tr><tr><td>PayPal</td><td>Orders v2, capture on return, webhook verification through PayPal API</td></tr><tr><td>Flutterwave</td><td>Hosted Checkout v3; v4 OAuth, charge verification and webhook signatures are wired</td></tr></tbody></table></div><p>All webhooks are signature verified, idempotent and stored in <code>WebhookEvent</code>. Never trust the browser redirect alone.</p><h2>Refunds</h2><ul><li>Partial refunds update the payment to <code>partially_refunded</code> and keep the order active.</li><li>A full refund marks the payment and order refunded and restores stock.</li><li>Provider identifiers are required before local state moves; missing identifiers fail closed.</li><li>Refund webhooks update the same rows idempotently and never double-count.</li></ul><h2>Receipts and stock</h2><ul><li>Receipts are sent once from the return, webhook or staff resend path.</li><li><code>receipt_sent_at</code> prevents duplicate receipts.</li><li>Paying an order decrements tracked stock and raises a low-stock notification.</li><li>Refunds and cancellations restore stock exactly once.</li></ul><h2>Coupons</h2>
+→ Order.mark_paid() → stock decrement → receipt</code></pre><h2>Shipping zones and methods</h2><ul><li>Create regions by ISO country code and optional state/province, with a rest-of-world fallback zone.</li><li>Each zone has priced methods, free-over thresholds, minimum order totals, delivery estimates and availability.</li><li>Checkout asks the server for methods that match the typed country/region and updates the summary without a reload.</li><li>The order snapshots the method name, estimate and shipping cost so later rate changes never rewrite history.</li><li>The flat rate in Commerce settings remains the safe fallback when no zone or method matches.</li><li>Manage zones at Studio → Shipping; see the shipping workbench screenshot in the features tour.</li></ul><h2>Providers</h2><div class="table-wrap"><table><thead><tr><th>Provider</th><th>Contract</th></tr></thead><tbody><tr><td>Stripe</td><td>Checkout Session, secret key, webhook signing secret, refunds</td></tr><tr><td>PayPal</td><td>Orders v2, capture on return, webhook verification through PayPal API</td></tr><tr><td>Flutterwave</td><td>Hosted Checkout v3; v4 OAuth, charge verification and webhook signatures are wired</td></tr></tbody></table></div><p>All webhooks are signature verified, idempotent and stored in <code>WebhookEvent</code>. Never trust the browser redirect alone.</p><h2>Refunds</h2><ul><li>Partial refunds update the payment to <code>partially_refunded</code> and keep the order active.</li><li>A full refund marks the payment and order refunded and restores stock.</li><li>Provider identifiers are required before local state moves; missing identifiers fail closed.</li><li>Refund webhooks update the same rows idempotently and never double-count.</li></ul><h2>Receipts and stock</h2><ul><li>Receipts are sent once from the return, webhook or staff resend path.</li><li><code>receipt_sent_at</code> prevents duplicate receipts.</li><li>Paying an order decrements tracked stock and raises a low-stock notification.</li><li>Refunds and cancellations restore stock exactly once.</li></ul><h2>Coupons</h2>
 <p>Percentage or fixed amount, active window, max uses and minimum order total. Codes are case-insensitive and validated server-side; usage increments only after a paid order.</p><h2>Operational checks</h2><ul><li>Test credentials from Settings → Payments.</li><li>Register the exact webhook URL shown on each provider card.</li><li>Check the order workbench after a sandbox payment: payment, webhook, receipt and stock movement should all be present.</li></ul>
 <div class="pager"><a href="overview.html"><span>Start here</span>Overview</a><a href="deployment.html"><span>Operate</span>Deployment →</a></div>
 </article>
@@ -76,17 +82,18 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="PetShop" width="205" height="64"></a>
+      <a class="brand" href="index.html" aria-label="PetShop documentation home"><img class="brand-mark" src="assets/mark.svg" alt="" width="32" height="32"><span class="brand-word">PetShop</span></a>
       <p>A complete neighbourhood pet shop platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Documentation"><span>Manual</span><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-petshop.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/petshop/" target="_blank" rel="noopener">Buy PetShop</a><a href="https://petshop.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">Updates</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 PetShop. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-petshop.dakidarts.com" target="_blank" rel="noopener">demo-petshop.dakidarts.com</a></span></div>
 </footer>
 </main>
 </div>
+<div class="nav-scrim" data-nav-close aria-hidden="true"></div>
 <div class="search-modal" id="docsSearch" hidden>
   <div class="search-scrim" data-search-close></div>
   <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="docsSearchTitle">
@@ -95,5 +102,9 @@
     <div class="search-results" id="docsSearchResults"><p class="search-hint">Type a topic, feature or error message.</p></div>
   </div>
 </div>
-<script src="assets/docs.js" defer></script>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=3" defer></script>
 </body></html>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="PetShop paw mark">
+  <rect x="16" y="16" width="480" height="480" rx="104" fill="#344f1d"/>
+  <g fill="#f6fbef">
+    <ellipse cx="256" cy="334" rx="88" ry="72"/>
+    <ellipse cx="174" cy="236" rx="43" ry="36"/>
+    <ellipse cx="232" cy="197" rx="40" ry="35"/>
+    <ellipse cx="301" cy="197" rx="40" ry="35"/>
+  </g>
+  <ellipse cx="358" cy="236" rx="43" ry="36" fill="#e9b44c"/>
+</svg>

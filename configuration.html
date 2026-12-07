@@ -12,12 +12,18 @@
 <meta property="og:title" content="Configuration">
 <meta property="og:description" content="Configure branding, theme, contact, SEO, storage, email, payments, authentication and production security.">
 <meta property="og:url" content="https://petshop.dakidarts.com/configuration.html">
-<meta property="og:image" content="https://petshop.dakidarts.com/assets/preview.jpg">
+<meta property="og:image" content="https://petshop.dakidarts.com/assets/storefront-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#007a55">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#344f1d">
+<link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="shortcut icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon" sizes="any">
+<link rel="apple-touch-icon" href="assets/petshop-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
 <script>try{var t=localStorage.getItem('petshop-docs-theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
-<link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="assets/docs.css?v=4">
 </head>
 <body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -25,8 +31,8 @@
   <div class="topbar-inner">
     <button class="mobile-nav-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
     <a class="brand" href="index.html" aria-label="PetShop documentation home">
-      <img class="brand-logo brand-logo--light" src="assets/logo.svg" alt="PetShop" width="205" height="64">
-      <img class="brand-logo brand-logo--dark" src="assets/logo.svg" alt="" aria-hidden="true" width="205" height="64">
+      <img class="brand-mark" src="assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-word">PetShop</span>
       <span class="brand-docs">Documentation</span>
     </a>
     <nav class="topnav" aria-label="Primary">
@@ -46,7 +52,7 @@
 <aside class="docs-side" id="docsNav" aria-label="Documentation navigation">
   <div class="side-head"><span>Manual</span><button class="side-close" type="button" data-nav-close aria-label="Close documentation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
   <button class="side-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Search the manual</span><kbd>⌘K</kbd></button>
-  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html" class="is-active">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html">Reference</a></div></nav>
+  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html" class="is-active">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">One-click updates</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html">Reference</a></div></nav>
   <div class="side-card">
     <span class="side-card-kicker">Live product</span>
     <strong>Walk the full studio.</strong>
@@ -83,17 +89,18 @@ POSTGRES_HOST=127.0.0.1</code></pre><p><code>PETSHOP_ENV=production</code> defau
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="PetShop" width="205" height="64"></a>
+      <a class="brand" href="index.html" aria-label="PetShop documentation home"><img class="brand-mark" src="assets/mark.svg" alt="" width="32" height="32"><span class="brand-word">PetShop</span></a>
       <p>A complete neighbourhood pet shop platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Documentation"><span>Manual</span><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-petshop.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/petshop/" target="_blank" rel="noopener">Buy PetShop</a><a href="https://petshop.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">Updates</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 PetShop. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-petshop.dakidarts.com" target="_blank" rel="noopener">demo-petshop.dakidarts.com</a></span></div>
 </footer>
 </main>
 </div>
+<div class="nav-scrim" data-nav-close aria-hidden="true"></div>
 <div class="search-modal" id="docsSearch" hidden>
   <div class="search-scrim" data-search-close></div>
   <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="docsSearchTitle">
@@ -102,5 +109,9 @@ POSTGRES_HOST=127.0.0.1</code></pre><p><code>PETSHOP_ENV=production</code> defau
     <div class="search-results" id="docsSearchResults"><p class="search-hint">Type a topic, feature or error message.</p></div>
   </div>
 </div>
-<script src="assets/docs.js" defer></script>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=3" defer></script>
 </body></html>

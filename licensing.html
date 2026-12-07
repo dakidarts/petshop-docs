@@ -4,20 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Licensing — PetShop documentation</title>
-<meta name="description" content="How Dakid Arts LicenseHub activation, validation, enforcement and offline grace work in PetShop.">
+<meta name="description" content="Dakidarts® LicenseHub activation, validation, enforcement, offline grace and signed one-click updates.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://petshop.dakidarts.com/licensing.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PetShop">
 <meta property="og:title" content="Licensing">
-<meta property="og:description" content="How Dakid Arts LicenseHub activation, validation, enforcement and offline grace work in PetShop.">
+<meta property="og:description" content="Dakidarts® LicenseHub activation, validation, enforcement, offline grace and signed one-click updates.">
 <meta property="og:url" content="https://petshop.dakidarts.com/licensing.html">
-<meta property="og:image" content="https://petshop.dakidarts.com/assets/preview.jpg">
+<meta property="og:image" content="https://petshop.dakidarts.com/assets/storefront-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#007a55">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#344f1d">
+<link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="shortcut icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon" sizes="any">
+<link rel="apple-touch-icon" href="assets/petshop-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
 <script>try{var t=localStorage.getItem('petshop-docs-theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
-<link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="assets/docs.css?v=4">
 </head>
 <body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -25,8 +31,8 @@
   <div class="topbar-inner">
     <button class="mobile-nav-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
     <a class="brand" href="index.html" aria-label="PetShop documentation home">
-      <img class="brand-logo brand-logo--light" src="assets/logo.svg" alt="PetShop" width="205" height="64">
-      <img class="brand-logo brand-logo--dark" src="assets/logo.svg" alt="" aria-hidden="true" width="205" height="64">
+      <img class="brand-mark" src="assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-word">PetShop</span>
       <span class="brand-docs">Documentation</span>
     </a>
     <nav class="topnav" aria-label="Primary">
@@ -46,7 +52,7 @@
 <aside class="docs-side" id="docsNav" aria-label="Documentation navigation">
   <div class="side-head"><span>Manual</span><button class="side-close" type="button" data-nav-close aria-label="Close documentation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
   <button class="side-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Search the manual</span><kbd>⌘K</kbd></button>
-  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html" class="is-active">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html">Reference</a></div></nav>
+  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html" class="is-active">Licensing</a><a href="updates.html">One-click updates</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html">Reference</a></div></nav>
   <div class="side-card">
     <span class="side-card-kicker">Live product</span>
     <strong>Walk the full studio.</strong>
@@ -61,12 +67,30 @@
 <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Operate</span></div>
 <h1>Licensing</h1>
 
-<p class="lede">The <code>dakidarts</code> edition is the licensed source distribution. LicenseHub binds a key to an installation and signs a certificate that PetShop verifies locally.</p>
-<h2>Editions</h2><div class="table-wrap"><table><thead><tr><th>Edition</th><th>Behavior</th></tr></thead><tbody><tr><td><code>dakidarts</code></td><td>LicenseHub activation and validation; writes and the studio are gated when <code>LICENSE_ENFORCEMENT=1</code></td></tr><tr><td><code>codester</code></td><td>No LicenseHub client, activation UI or runtime lock; marketplace distribution</td></tr><tr><td><code>demo</code></td><td>Read-only preview middleware; no license enforcement and no production credentials</td></tr></tbody></table></div><h2>LicenseHub contract</h2><pre><code>POST {hub}/api/licensing/v1/activate/
+<p class="lede">The <code>dakidarts</code> edition is the licensed source distribution. LicenseHub binds a key to an installation, signs a certificate that PetShop verifies locally, and delivers signed releases into the console.</p>
+<h2>Why buy direct from Dakidarts®</h2>
+<p>Codester sells a ZIP. Dakidarts® sells the same application with a release relationship: LicenseHub entitlement, signed delivery, a one-click update centre, update history, backups and direct support from the team that builds PetShop.</p>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Dakidarts® direct</th><th>Codester</th></tr></thead><tbody><tr><td>LicenseHub activation and validation</td><td>Yes</td><td>No</td></tr><tr><td>Signed certificates and write gate</td><td>Yes</td><td>No</td></tr><tr><td>One-click updates from the console</td><td>Yes</td><td>No — manual ZIP</td></tr><tr><td>Checksum verification before copy</td><td>Yes</td><td>Buyer responsibility</td></tr><tr><td>Automatic pre-update backup</td><td>Yes</td><td>Buyer responsibility</td></tr><tr><td>Update history, actor and log</td><td>Yes</td><td>No</td></tr><tr><td>Release notes and entitlement window</td><td>Yes</td><td>Marketplace listing</td></tr><tr><td>Support from the PetShop team</td><td>Direct</td><td>Marketplace process</td></tr></tbody></table></div><p class="shot-note">The application is the same product. The difference is delivery, entitlement and the operating experience after purchase.</p><h2>Editions</h2><div class="table-wrap"><table><thead><tr><th>Edition</th><th>Behavior</th></tr></thead><tbody><tr><td><code>dakidarts</code></td><td>LicenseHub activation and validation; writes and the studio are gated when <code>LICENSE_ENFORCEMENT=1</code></td></tr><tr><td><code>codester</code></td><td>No LicenseHub client, activation UI or runtime lock; marketplace distribution and manual updates</td></tr><tr><td><code>demo</code></td><td>Read-only preview middleware; no license enforcement and no production credentials</td></tr></tbody></table></div><h2>LicenseHub contract</h2><pre><code>POST {hub}/api/licensing/v1/activate/
 POST {hub}/api/licensing/v1/verify/
 POST {hub}/api/licensing/v1/deactivate/
 POST {hub}/api/licensing/v1/heartbeat/
-POST {hub}/api/licensing/v1/updates/check/</code></pre><p>Requests include the license key, installation ID, domain, environment, fingerprint, product and version. Responses include validity, license and activation summaries, an Ed25519 certificate, public key and policy.</p><h2>PetShop product</h2><div class="table-wrap"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>LicenseHub slug</td><td><code>petshop</code></td></tr><tr><td>Product code</td><td><code>PTF</code></td></tr><tr><td>Edition</td><td>Regular</td></tr><tr><td>Production activations</td><td>1</td></tr><tr><td>Non-production activations</td><td>3</td></tr><tr><td>Official updates</td><td>12 months</td></tr><tr><td>Support</td><td>6 months</td></tr></tbody></table></div><h2>Console flow</h2><ul><li>Staff → License shows the current key, status, domain, activations, support window and validation history.</li><li>Activate sends the key and this installation fingerprint to LicenseHub.</li><li>Revalidate sends a fresh verify request and updates the local certificate.</li><li>Deactivate releases the installation on LicenseHub.</li><li>Run <code>python manage.py validate_license</code> from a systemd timer.</li></ul><h2>Enforcement</h2><ul><li>With enforcement on and no valid license, <code>/space/*</code> redirects to the license console.</li><li>Unsafe public writes return 402 until the installation is licensed; reads remain available.</li><li>Auth, license, health, webhooks, tracking and unsubscribe paths remain allowed.</li><li>A verified certificate and offline grace window keep a working installation usable during a LicenseHub outage.</li><li>The Codester and demo archives contain no licensing app and therefore no runtime lock.</li></ul><h2>Offline grace</h2>
+POST {hub}/api/licensing/v1/updates/check/
+POST {hub}/api/licensing/v1/release/</code></pre><p>Requests include the license key, installation ID, domain, environment, fingerprint, product and version. Responses include validity, license and activation summaries, an Ed25519 certificate, public key, policy and the latest release manifest.</p><h2>PetShop product</h2><div class="table-wrap"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>LicenseHub slug</td><td><code>petshop</code></td></tr><tr><td>Product code</td><td><code>PTF</code></td></tr><tr><td>Edition</td><td>Regular</td></tr><tr><td>Production activations</td><td>1</td></tr><tr><td>Non-production activations</td><td>3</td></tr><tr><td>Official updates</td><td>12 months</td></tr><tr><td>Support</td><td>6 months</td></tr></tbody></table></div><h2>One-click updates</h2>
+<p>The update centre is not a download link. It is an audited operation with a preflight, a verified archive and a recovery path. Open <strong>Studio → Updates</strong>, review the release notes and install.</p>
+<ol><li>Check: PetShop asks LicenseHub for the latest stable release for this license and channel.</li><li>Review: the console shows the installed version, latest version, release notes, published date and update entitlement.</li><li>Download: the archive is streamed with a size cap and hashed while it is written.</li><li>Verify: the SHA-256 checksum must match the manifest. A mismatch stops the update before any file changes.</li><li>Extract safely: absolute paths, parent traversal and oversized archives are rejected; only allow-listed application folders are staged.</li><li>Backup: the current application folders are zipped into <code>var/updates/</code> with a timestamp.</li><li>Apply: staged files are copied over the application. Database and media are untouched.</li><li>Migrate and collect: <code>migrate --noinput</code> and <code>collectstatic --noinput</code> run in order.</li><li>Restart: if <code>PETSHOP_UPDATE_RESTART_COMMAND</code> is configured, it runs so the new code goes live.</li><li>Record: the job stores actor, from/to versions, status, full log and backup path in the console.</li></ol><div class="shot-grid"><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/updates.jpg" data-shot-alt="Update centre — Installed version, latest release, entitlement, notes and install action.">
+    <img src="assets/updates.jpg" alt="Update centre — Installed version, latest release, entitlement, notes and install action." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Update centre</strong><span>Installed version, latest release, entitlement, notes and install action.</span></figcaption>
+</figure><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/license.jpg" data-shot-alt="License console — Activation state, entitlement, update status and the direct-purchase advantage.">
+    <img src="assets/license.jpg" alt="License console — Activation state, entitlement, update status and the direct-purchase advantage." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>License console</strong><span>Activation state, entitlement, update status and the direct-purchase advantage.</span></figcaption>
+</figure></div><h2>Update safety and limits</h2><ul><li>Applying releases is disabled when <code>PETSHOP_UPDATE_APPLY_ENABLED=0</code>; the check and release notes remain available.</li><li>The maximum archive size is <code>PETSHOP_UPDATE_MAX_MB</code> (80 MB by default).</li><li>The web process must be able to write the application directory. Containers should mount the app volume writable or run the update as a privileged job.</li><li>If migration or collectstatic fails, the job is marked failed and the backup path stays visible. Restore the backup deliberately; PetShop does not silently roll back a migrated database.</li><li>Database and media are not in the release archive. Back them up separately before major upgrades.</li><li>Codester archives do not contain the update client; use the marketplace ZIP and follow the same backup discipline.</li></ul><h2>Entitlement and expiry</h2>
+<p><code>License.updates_until</code> is the last date this installation may install a release. When it has passed, the check still explains the available version but the install action is refused until support is renewed. Existing pages, orders and customer data are unaffected.</p><h2>Console flow</h2><ul><li>Staff → License shows the current key, status, domain, activations, support window, update entitlement and validation history.</li><li>Activate sends the key and this installation fingerprint to LicenseHub.</li><li>Revalidate sends a fresh verify request and updates the local certificate.</li><li>Deactivate releases the installation on LicenseHub.</li><li>Run <code>python manage.py validate_license</code> from a systemd timer.</li><li>Run <code>python manage.py check_license --check-updates</code> to refresh release metadata without opening the console.</li></ul><h2>Enforcement</h2><ul><li>With enforcement on and no valid license, <code>/space/*</code> redirects to the license console.</li><li>Unsafe public writes return 402 until the installation is licensed; reads remain available.</li><li>Auth, license, health, webhooks, tracking and unsubscribe paths remain allowed.</li><li>A verified certificate and offline grace window keep a working installation usable during a LicenseHub outage.</li><li>The Codester and demo archives contain no licensing app and therefore no runtime lock.</li></ul><h2>Offline grace</h2>
 <p><code>LicenseHubSettings.allow_offline_grace_days</code> controls how long an active/trial license remains usable without a fresh validation. The default is seven days. Public pages remain readable throughout.</p>
 <div class="pager"><a href="overview.html"><span>Start here</span>Overview</a><a href="deployment.html"><span>Operate</span>Deployment →</a></div>
 </article>
@@ -74,17 +98,18 @@ POST {hub}/api/licensing/v1/updates/check/</code></pre><p>Requests include the l
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="PetShop" width="205" height="64"></a>
+      <a class="brand" href="index.html" aria-label="PetShop documentation home"><img class="brand-mark" src="assets/mark.svg" alt="" width="32" height="32"><span class="brand-word">PetShop</span></a>
       <p>A complete neighbourhood pet shop platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Documentation"><span>Manual</span><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-petshop.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/petshop/" target="_blank" rel="noopener">Buy PetShop</a><a href="https://petshop.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">Updates</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 PetShop. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-petshop.dakidarts.com" target="_blank" rel="noopener">demo-petshop.dakidarts.com</a></span></div>
 </footer>
 </main>
 </div>
+<div class="nav-scrim" data-nav-close aria-hidden="true"></div>
 <div class="search-modal" id="docsSearch" hidden>
   <div class="search-scrim" data-search-close></div>
   <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="docsSearchTitle">
@@ -93,5 +118,9 @@ POST {hub}/api/licensing/v1/updates/check/</code></pre><p>Requests include the l
     <div class="search-results" id="docsSearchResults"><p class="search-hint">Type a topic, feature or error message.</p></div>
   </div>
 </div>
-<script src="assets/docs.js" defer></script>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=3" defer></script>
 </body></html>

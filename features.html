@@ -4,20 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Features — PetShop documentation</title>
-<meta name="description" content="Every surface included in PetShop: the public editorial site, Content Studio, commerce, email, support, operations and distribution.">
+<meta name="description" content="Every surface included in PetShop: storefront, bookings, commerce, rewards, support, email, CMS, search, accessibility and signed updates.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://petshop.dakidarts.com/features.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PetShop">
 <meta property="og:title" content="Features">
-<meta property="og:description" content="Every surface included in PetShop: the public editorial site, Content Studio, commerce, email, support, operations and distribution.">
+<meta property="og:description" content="Every surface included in PetShop: storefront, bookings, commerce, rewards, support, email, CMS, search, accessibility and signed updates.">
 <meta property="og:url" content="https://petshop.dakidarts.com/features.html">
-<meta property="og:image" content="https://petshop.dakidarts.com/assets/preview.jpg">
+<meta property="og:image" content="https://petshop.dakidarts.com/assets/storefront-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#007a55">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#344f1d">
+<link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="shortcut icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon" sizes="any">
+<link rel="apple-touch-icon" href="assets/petshop-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
 <script>try{var t=localStorage.getItem('petshop-docs-theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
-<link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="assets/docs.css?v=4">
 </head>
 <body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -25,8 +31,8 @@
   <div class="topbar-inner">
     <button class="mobile-nav-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
     <a class="brand" href="index.html" aria-label="PetShop documentation home">
-      <img class="brand-logo brand-logo--light" src="assets/logo.svg" alt="PetShop" width="205" height="64">
-      <img class="brand-logo brand-logo--dark" src="assets/logo.svg" alt="" aria-hidden="true" width="205" height="64">
+      <img class="brand-mark" src="assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-word">PetShop</span>
       <span class="brand-docs">Documentation</span>
     </a>
     <nav class="topnav" aria-label="Primary">
@@ -46,7 +52,7 @@
 <aside class="docs-side" id="docsNav" aria-label="Documentation navigation">
   <div class="side-head"><span>Manual</span><button class="side-close" type="button" data-nav-close aria-label="Close documentation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
   <button class="side-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Search the manual</span><kbd>⌘K</kbd></button>
-  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html" class="is-active">Features</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html">Reference</a></div></nav>
+  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html" class="is-active">Features</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">One-click updates</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html">Reference</a></div></nav>
   <div class="side-card">
     <span class="side-card-kicker">Live product</span>
     <strong>Walk the full studio.</strong>
@@ -61,25 +67,114 @@
 <div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Product</span></div>
 <h1>Features</h1>
 
-<p class="lede">PetShop is deliberately one product, not a collection of demos. The public site and the staff console share the same data model, design tokens and deployment.</p>
-<h2>Public site</h2><ul><li>Home, services, blog, shop, about, team, pricing, contact, privacy, terms and 404 pages composed from CMS sections.</li><li>Story, service, blog and product detail pages with taxonomy indexes, search, RSS, sitemap and structured SEO.</li><li>Dark and light themes, six locales, RTL Arabic, reduced-motion support and keyboard-friendly navigation.</li><li>Customer account hub for orders, pets, addresses, appointments, wishlist, returns, notifications and privacy.</li><li>Dynamic brand name, domain, logo, favicon, profile image, social image, contact facts and social links.</li></ul><h2>Content Studio</h2><ul><li>Three-pane editor: structure and library, desktop/tablet/mobile preview, inspector.</li><li>Draft and published JSON, revisions, restore, duplicate, visibility, import/export and live preview.</li><li>Section library with categories, search, field counts and duplicate/reorder/delete.</li><li>Reusable saved sections, rich-text fields and a shared media picker across every image/document field.</li><li>Per-language content translations and a translation coverage workbench.</li></ul><h2>Commerce</h2><ul><li>Physical products with prices, covers, categories, stock and low-stock alerts.</li><li>Stripe Checkout, PayPal Orders v2 and Flutterwave hosted checkout.</li><li>Signature-verified, idempotent payment webhooks; order status, pickup and delivery reconciliation.</li><li>Partial and full refunds with provider references, remaining balances and refund history.</li><li>Returns and exchanges with item snapshots, approvals, receipt, refund tracking and customer emails.</li><li>Append-only stock ledger for sales, refunds, corrections, damage and manual restocks.</li><li>Back-in-stock requests with a one-time email when a product returns.</li><li>Once-only receipts, staff resend, invoices, coupons and tokenised customer order links.</li></ul><h2>Email and audience</h2><ul><li>Email Studio with visual blocks, preview, test send, export/import, duplicate/delete and transactional overrides.</li><li>SMTP, Mailgun, SendGrid, Postmark, Resend and Brevo adapters.</li><li>Newsletter lists, double opt-in, tokenised confirm/unsubscribe and consent timestamps.</li><li>Preference centre across every public list, unsubscribe reasons and localized list names.</li><li>Campaign audience preview, scheduling, pause/resume/cancel, test send, retry failed, delivery/open/click telemetry.</li><li>Fail-closed webhook signature verification and a complete delivery/event log.</li></ul><h2>Operations</h2><ul><li>Contact inbox, support tickets, canned replies, SLA due dates and one-touch CSAT.</li><li>Service requests, proposals, public request status, customer messages, delivery projects and milestones.</li><li>Banners with placement, audience, devices, scheduling, impressions, clicks and dismissal.</li><li>First-party analytics, live feed, health, audit, team roles, notifications and redirects.</li><li>Bulk actions for content, subscribers, tickets and service requests with audit logs.</li></ul><h2>Distribution</h2><ul><li>Dakid Arts: LicenseHub activation, validation, certificates and a write gate.</li><li>Codester: the same product without the LicenseHub client, activation UI or runtime lock.</li><li>Demo: read-only public preview with seeded data and safe write blocking.</li><li>Preflight checks, clean release builder, edition distribution builder and deployment kit.</li></ul>
+<p class="lede">PetShop is deliberately one product, not a collection of demos. The public site and the staff console share the same data model, design tokens and deployment. This page is the honest inventory: what is wired, where to find it and which edition gets it.</p>
+<div class="callout"><strong>Every visible workflow is connected.</strong> A button either changes real data, sends a real message through a configured provider, or explains why the provider is not configured. There are no placeholder screens.</div>
+<h2>Public storefront</h2><ul><li>Home, services, journal, shop, about, team, pricing, contact, privacy, terms, search and 404 pages composed from CMS sections.</li><li>Story, service, journal and product detail pages with category/tag archives, related content, RSS, sitemap and structured SEO.</li><li>Dark and light themes as peers, six locales, RTL Arabic, reduced motion, visible focus states and keyboard-friendly navigation.</li><li>Dynamic brand name, domain, logo, favicon, profile image, social image, contact facts, social links and availability copy.</li><li>Feature switches that hide shop, services, journal, contact, bookings, reviews, wishlist and newsletter without breaking existing records.</li></ul><h2>Bookings and the care desk</h2><ul><li>Public grooming, training and boarding requests choose a real published service, date and time window.</li><li>Saved-pet selection or a new pet profile, breed and notes, with consent and past-date validation.</li><li>Refundable deposits through the configured payment provider, with deposit status on the booking record.</li><li>Reschedule requests, staff confirmation tracking, internal notes and customer-visible status threads.</li><li>Lifecycle email at request, confirmation, reschedule, completion and cancellation.</li><li>Console workbench with status, service, date and assignment filters, plus bulk actions where safe.</li></ul><div class="shot-grid"><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/booking.jpg" data-shot-alt="Booking request — A live service, date and pet form with deposit and consent handling.">
+    <img src="assets/booking.jpg" alt="Booking request — A live service, date and pet form with deposit and consent handling." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Booking request</strong><span>A live service, date and pet form with deposit and consent handling.</span></figcaption>
+</figure><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/bookings-console.jpg" data-shot-alt="Bookings console — The care desk: upcoming appointments, status and customer context.">
+    <img src="assets/bookings-console.jpg" alt="Bookings console — The care desk: upcoming appointments, status and customer context." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Bookings console</strong><span>The care desk: upcoming appointments, status and customer context.</span></figcaption>
+</figure></div><h2>Commerce and fulfilment</h2><ul><li>Physical products with covers, categories, descriptions, pricing, tax rates, stock and low-stock thresholds.</li><li>Product variants with per-option SKU, price, stock and a live storefront picker that updates price and availability.</li><li>Cart, checkout, pickup or shipping, shipping address, order notes, coupons and reward-point redemption.</li><li>Stripe Checkout, PayPal Orders v2 and Flutterwave hosted checkout with signature-verified, idempotent webhooks.</li><li>Partial and full refunds with provider references, remaining balances and refund history.</li><li>Returns and exchanges with item snapshots, approval, receipt, refund tracking and customer email.</li><li>Append-only stock ledger for sales, refunds, corrections, damage and manual restocks.</li><li>Back-in-stock requests with a one-time email when the product returns.</li><li>Once-only receipts, staff resend, invoices, delivery methods and per-line tax snapshots.</li></ul><div class="shot-grid"><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/product-variants.jpg" data-shot-alt="Product variants — Option-level SKU, price and stock on the storefront.">
+    <img src="assets/product-variants.jpg" alt="Product variants — Option-level SKU, price and stock on the storefront." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Product variants</strong><span>Option-level SKU, price and stock on the storefront.</span></figcaption>
+</figure><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/products-console.jpg" data-shot-alt="Products console — Search, stock state and editorial status in one workbench.">
+    <img src="assets/products-console.jpg" alt="Products console — Search, stock state and editorial status in one workbench." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Products console</strong><span>Search, stock state and editorial status in one workbench.</span></figcaption>
+</figure><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/settings-commerce.jpg" data-shot-alt="Commerce settings — Checkout, tax, shipping, pickup and provider settings.">
+    <img src="assets/settings-commerce.jpg" alt="Commerce settings — Checkout, tax, shipping, pickup and provider settings." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Commerce settings</strong><span>Checkout, tax, shipping, pickup and provider settings.</span></figcaption>
+</figure><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/shipping-console.jpg" data-shot-alt="Shipping zones — Regions, rates, free tiers, estimates and fallback management.">
+    <img src="assets/shipping-console.jpg" alt="Shipping zones — Regions, rates, free tiers, estimates and fallback management." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Shipping zones</strong><span>Regions, rates, free tiers, estimates and fallback management.</span></figcaption>
+</figure></div><h2>Rewards and the customer account</h2><ul><li>Loyalty member ledger with earn, redeem, adjust, expire and reverse entries.</li><li>Paid orders earn points; cancellation and refunds reverse them automatically.</li><li>Checkout redemption respects the minimum threshold, balance and order total.</li><li>Account rewards page explains the balance and recent activity in plain language.</li><li>Console rewards workbench shows members, balances, ledger history and manual adjustments with email.</li><li>Account hub for orders, pets, addresses, appointments, wishlist, returns, reviews, notifications and privacy.</li><li>Sign-in activity, two-factor authentication and social sign-in support.</li></ul><h2>Support and operations</h2><ul><li>Contact inbox, support tickets, assignments, prioritisation, canned replies, attachments and internal notes.</li><li>SLA due dates, first-response tracking, one-touch CSAT and customer satisfaction reporting.</li><li>Service requests, proposals, public request status, customer messages, delivery projects and milestones.</li><li>Banners with placement, audience, devices, scheduling, impressions, clicks and dismissal.</li><li>First-party analytics, live feed, named events, consent handling, health, audit, team roles, notifications and redirects.</li><li>Moderated journal comments with approval, replies, spam handling, author acknowledgement and console workbench.</li></ul><div class="shot-grid"><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/rewards.jpg" data-shot-alt="Rewards console — Balances, ledger entries and manual adjustments.">
+    <img src="assets/rewards.jpg" alt="Rewards console — Balances, ledger entries and manual adjustments." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Rewards console</strong><span>Balances, ledger entries and manual adjustments.</span></figcaption>
+</figure><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/comments.jpg" data-shot-alt="Comment moderation — Pending and approved journal comments with reply actions.">
+    <img src="assets/comments.jpg" alt="Comment moderation — Pending and approved journal comments with reply actions." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Comment moderation</strong><span>Pending and approved journal comments with reply actions.</span></figcaption>
+</figure><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/console-overview.jpg" data-shot-alt="Studio overview — Traffic, queues, recent orders and team context.">
+    <img src="assets/console-overview.jpg" alt="Studio overview — Traffic, queues, recent orders and team context." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Studio overview</strong><span>Traffic, queues, recent orders and team context.</span></figcaption>
+</figure></div><h2>Email and audience</h2><ul><li>Email Studio with visual blocks, preview, test send, export/import, duplicate/delete and transactional overrides.</li><li>SMTP, Mailgun, SendGrid, Postmark, Resend and Brevo adapters.</li><li>Newsletter lists, double opt-in, tokenised confirm/unsubscribe, consent timestamps and a preference centre.</li><li>Campaign audience preview, scheduling, pause/resume/cancel, test send, retry failed and delivery/open/click telemetry.</li><li>Fail-closed webhook signature verification and a complete delivery/event log.</li><li>Abandoned-cart reminders, review requests, back-in-stock and transactional lifecycle email.</li></ul><div class="shot-grid"><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/email-studio.jpg" data-shot-alt="Email Studio — Blocks, preview and transactional overrides.">
+    <img src="assets/email-studio.jpg" alt="Email Studio — Blocks, preview and transactional overrides." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Email Studio</strong><span>Blocks, preview and transactional overrides.</span></figcaption>
+</figure></div><h2>Search and discovery</h2><ul><li>One search surface across pages, products (including variants and SKUs), services, stories and journal posts.</li><li>Type filters with counts, feature-aware results and no-query suggestions.</li><li>Search results respect public feature switches and published state.</li><li>Sitemap, robots, canonical URLs, Open Graph, structured data and redirects.</li></ul><h2>Security, accessibility and i18n</h2><ul><li>Role-based console access, CSRF protection, secure cookies, HSTS and encrypted provider secrets.</li><li>Webhook signatures fail closed; demo writes are blocked by read-only middleware.</li><li>WCAG 2.2 AA target: landmarks, one H1, sequential headings, visible focus, keyboard controls and reduced motion.</li><li>Contrast checked in both themes; icon-only controls have accessible names.</li><li>English, French, Spanish, German, Portuguese and Arabic. Arabic is RTL and the layout is tested for overflow.</li><li>All public and console UI strings live in Django catalogues; content translations are edited in the Studio.</li></ul><div class="shot-grid"><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/auth.jpg" data-shot-alt="Authentication — A styled sign-in form with light/dark switching, validation and accessible labels.">
+    <img src="assets/auth.jpg" alt="Authentication — A styled sign-in form with light/dark switching, validation and accessible labels." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Authentication</strong><span>A styled sign-in form with light/dark switching, validation and accessible labels.</span></figcaption>
+</figure><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/search.jpg" data-shot-alt="Search — One search surface with type filters, suggestions and feature-aware results.">
+    <img src="assets/search.jpg" alt="Search — One search surface with type filters, suggestions and feature-aware results." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Search</strong><span>One search surface with type filters, suggestions and feature-aware results.</span></figcaption>
+</figure></div><h2>Updates, licensing and distribution</h2><ul><li>Dakidarts®: LicenseHub activation, validation, signed certificates, write gate and one-click signed releases.</li><li>Update centre: version, entitlement, release notes, checksum verification, backup, migration, collectstatic and optional restart.</li><li>Update history records actor, versions, status, log and backup path.</li><li>Codester: the same product without the LicenseHub client, activation UI or runtime lock; updates are manual ZIPs.</li><li>Demo: read-only public preview with seeded data and safe write blocking.</li><li>Preflight checks, clean source releases, edition archives and a deployment kit.</li></ul><div class="shot-grid"><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/updates.jpg" data-shot-alt="One-click updates — Entitlement, release notes and an audited install action.">
+    <img src="assets/updates.jpg" alt="One-click updates — Entitlement, release notes and an audited install action." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>One-click updates</strong><span>Entitlement, release notes and an audited install action.</span></figcaption>
+</figure><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/content-studio.jpg" data-shot-alt="Content Studio — Structure, live preview and field inspector.">
+    <img src="assets/content-studio.jpg" alt="Content Studio — Structure, live preview and field inspector." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Content Studio</strong><span>Structure, live preview and field inspector.</span></figcaption>
+</figure></div><h2>Scope, honestly</h2>
+<p>PetShop is a complete web platform, not every product in the category. It does not ship a native iOS/Android app, a physical POS bridge, multi-tenant SaaS billing or an AI content generator. The admin is the staff console, not Django admin. Those are deliberate boundaries, not missing wiring.</p>
+<p>Provider features require the buyer’s own Stripe, PayPal, Flutterwave, SMTP/API email, S3 and OAuth credentials. When a provider is not configured, the interface says so instead of pretending a message was sent.</p>
+<h2>Edition matrix</h2><div class="table-wrap"><table><thead><tr><th>Capability</th><th>Dakidarts®</th><th>Codester</th><th>Demo</th></tr></thead><tbody><tr><td>Full application</td><td>Yes</td><td>Yes</td><td>Read-only</td></tr><tr><td>LicenseHub client and write gate</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>One-click signed updates</td><td>Yes</td><td>Manual ZIP</td><td>No</td></tr><tr><td>Activation screen</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Seeded public demo data</td><td>Optional</td><td>Optional</td><td>Yes</td></tr><tr><td>Buyer documentation</td><td>Yes</td><td>Yes</td><td>Yes</td></tr></tbody></table></div>
 <div class="pager"><a href="overview.html"><span>Start here</span>Overview</a><a href="deployment.html"><span>Operate</span>Deployment →</a></div>
 </article>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="PetShop" width="205" height="64"></a>
+      <a class="brand" href="index.html" aria-label="PetShop documentation home"><img class="brand-mark" src="assets/mark.svg" alt="" width="32" height="32"><span class="brand-word">PetShop</span></a>
       <p>A complete neighbourhood pet shop platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Documentation"><span>Manual</span><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-petshop.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/petshop/" target="_blank" rel="noopener">Buy PetShop</a><a href="https://petshop.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">Updates</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 PetShop. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-petshop.dakidarts.com" target="_blank" rel="noopener">demo-petshop.dakidarts.com</a></span></div>
 </footer>
 </main>
 </div>
+<div class="nav-scrim" data-nav-close aria-hidden="true"></div>
 <div class="search-modal" id="docsSearch" hidden>
   <div class="search-scrim" data-search-close></div>
   <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="docsSearchTitle">
@@ -88,5 +183,9 @@
     <div class="search-results" id="docsSearchResults"><p class="search-hint">Type a topic, feature or error message.</p></div>
   </div>
 </div>
-<script src="assets/docs.js" defer></script>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=3" defer></script>
 </body></html>

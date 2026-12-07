@@ -22,16 +22,42 @@
   applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
 
   var navOpen = false;
+  var navToggle = $('[data-nav-toggle]');
+  function navFocusable() {
+    return $$('.docs-side a, .docs-side button').filter(function (el) { return el.offsetParent !== null; });
+  }
   function setNav(open) {
+    var wasOpen = navOpen;
     navOpen = open;
     document.body.classList.toggle('nav-open', open);
-    var btn = $('[data-nav-toggle]');
-    if (btn) btn.setAttribute('aria-expanded', String(open));
+    if (navToggle) {
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Close documentation menu' : 'Open documentation menu');
+    }
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      window.setTimeout(function () {
+        if (!navOpen) return;
+        var closer = $('.docs-side .side-close');
+        if (closer && closer.focus) closer.focus();
+      }, 230);
+    } else if (wasOpen && navToggle && navToggle.focus) {
+      navToggle.focus();
+    }
   }
-  var navToggle = $('[data-nav-toggle]');
   if (navToggle) navToggle.addEventListener('click', function () { setNav(!navOpen); });
   $$('[data-nav-close]').forEach(function (el) { el.addEventListener('click', function () { setNav(false); }); });
   $$('.docs-side a').forEach(function (link) { link.addEventListener('click', function () { if (window.innerWidth <= 1000) setNav(false); }); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1000 && navOpen) setNav(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || !navOpen) return;
+    var items = navFocusable();
+    if (!items.length) return;
+    var first = items[0];
+    var last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
 
   var searchModal = $('#docsSearch');
   var searchInput = $('#docsSearchInput');
@@ -40,6 +66,7 @@
   var searchOpener = null;
   function openSearch() {
     if (!searchModal) return;
+    if (navOpen) setNav(false);
     searchOpener = document.activeElement;
     searchModal.hidden = false;
     document.body.style.overflow = 'hidden';

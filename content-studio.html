@@ -12,12 +12,18 @@
 <meta property="og:title" content="Content Studio">
 <meta property="og:description" content="Create pages, sections, drafts, revisions, reusable sections, media and translations in the PetShop studio.">
 <meta property="og:url" content="https://petshop.dakidarts.com/content-studio.html">
-<meta property="og:image" content="https://petshop.dakidarts.com/assets/preview.jpg">
+<meta property="og:image" content="https://petshop.dakidarts.com/assets/storefront-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#007a55">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#344f1d">
+<link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="shortcut icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon" sizes="any">
+<link rel="apple-touch-icon" href="assets/petshop-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
 <script>try{var t=localStorage.getItem('petshop-docs-theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
-<link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="assets/docs.css?v=4">
 </head>
 <body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -25,8 +31,8 @@
   <div class="topbar-inner">
     <button class="mobile-nav-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
     <a class="brand" href="index.html" aria-label="PetShop documentation home">
-      <img class="brand-logo brand-logo--light" src="assets/logo.svg" alt="PetShop" width="205" height="64">
-      <img class="brand-logo brand-logo--dark" src="assets/logo.svg" alt="" aria-hidden="true" width="205" height="64">
+      <img class="brand-mark" src="assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-word">PetShop</span>
       <span class="brand-docs">Documentation</span>
     </a>
     <nav class="topnav" aria-label="Primary">
@@ -46,7 +52,7 @@
 <aside class="docs-side" id="docsNav" aria-label="Documentation navigation">
   <div class="side-head"><span>Manual</span><button class="side-close" type="button" data-nav-close aria-label="Close documentation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
   <button class="side-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Search the manual</span><kbd>⌘K</kbd></button>
-  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html">Features</a><a href="content-studio.html" class="is-active">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html">Reference</a></div></nav>
+  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html">Features</a><a href="content-studio.html" class="is-active">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">One-click updates</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html">Reference</a></div></nav>
   <div class="side-card">
     <span class="side-card-kicker">Live product</span>
     <strong>Walk the full studio.</strong>
@@ -62,24 +68,31 @@
 <h1>Content Studio</h1>
 
 <p class="lede">Every public page, detail template, taxonomy page, legal page and 404 is a <code>Page</code> composed from ordered sections and edited in the studio.</p>
-<h2>The editor</h2><ul><li>Left rail: page structure, section search, add-section library, device preview, zoom and theme toggle.</li><li>Center: live preview of the current draft.</li><li>Right: inspector for the selected section, grouped by field group.</li><li>Topbar: save, publish, history, revisions, visibility, language, SEO/settings rail and preview link.</li></ul><h2>Sections</h2><ul><li>Section definitions live in <code>apps/cms/sections.py</code>; every field has a type, default and optional group.</li><li>The renderer lives in <code>apps/cms/renderer.py</code> and uses the same defaults as the editor.</li><li>A new section needs a template, registry definition, renderer context, demo composition and translation coverage.</li><li>Sections are reusable snapshots; editing a saved section never silently rewrites published pages.</li></ul><h2>Drafts and publishing</h2><ul><li>Draft JSON and published JSON are separate.</li><li>Publishing copies the current draft to published sections and creates a <code>PageRevision</code>.</li><li>You can restore a revision, discard a draft, duplicate a page, change visibility and import/export page JSON.</li><li>Detail templates use the first published object for preview; staff previews are noindex.</li></ul><h2>Media</h2><ul><li>Upload images, PDFs, video, audio, ZIP, FIG, Sketch, TXT and Markdown files.</li><li>Search, type filters, folders, sorting, pagination, bulk delete, thumbnails and metadata editing.</li><li>One shared picker supports inline multi-file upload, progress, search, folders, preview and clear-selection.</li><li>Brand fields store either an upload or a library URL; the URL wins when present.</li></ul><h2>Translations</h2><ul><li>Content copy is translated per section and per language in the editor.</li><li>Arabic is RTL; English, French, Spanish, German and Portuguese are LTR.</li><li>UI chrome uses manually authored Django catalogs. Never call a machine translation service.</li></ul><h2>Content lists</h2><ul><li>Projects, services, journal entries and products share bulk publish, draft, hide, feature, unfeature and delete.</li><li>Subscribers, tickets and service requests share status/priority bulk workbench actions.</li><li>Row checkboxes use an external form reference; row delete forms are never nested.</li></ul>
+<div class="shot-grid"><figure class="shot-card">
+  <button class="shot-button" type="button" data-shot="assets/content-health.jpg" data-shot-alt="Content health — One audit for drafts, schedules, SEO, links, navigation, media, redirects and translation coverage.">
+    <img src="assets/content-health.jpg" alt="Content health — One audit for drafts, schedules, SEO, links, navigation, media, redirects and translation coverage." width="1440" height="1008" loading="lazy" decoding="async">
+    <span class="shot-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5M11 8v6M8 11h6"></path></svg></span>
+  </button>
+  <figcaption><strong>Content health</strong><span>One audit for drafts, schedules, SEO, links, navigation, media, redirects and translation coverage.</span></figcaption>
+</figure></div><h2>The editor</h2><ul><li>Left rail: page structure, section search, add-section library, device preview, zoom and theme toggle.</li><li>Center: live preview of the current draft.</li><li>Right: inspector for the selected section, grouped by field group.</li><li>Topbar: save, publish, history, revisions, visibility, language, SEO/settings rail and preview link.</li></ul><h2>Sections</h2><ul><li>Section definitions live in <code>apps/cms/sections.py</code>; every field has a type, default and optional group.</li><li>The renderer lives in <code>apps/cms/renderer.py</code> and uses the same defaults as the editor.</li><li>A new section needs a template, registry definition, renderer context, demo composition and translation coverage.</li><li>Sections are reusable snapshots; editing a saved section never silently rewrites published pages.</li></ul><h2>Drafts and publishing</h2><ul><li>Draft JSON and published JSON are separate.</li><li>Publishing copies the current draft to published sections and creates a <code>PageRevision</code>.</li><li>You can restore a revision, discard a draft, duplicate a page, change visibility and import/export page JSON.</li><li>Detail templates use the first published object for preview; staff previews are noindex.</li></ul><h2>Media</h2><ul><li>Upload images, PDFs, video, audio, ZIP, FIG, Sketch, TXT and Markdown files.</li><li>Search, type filters, folders, sorting, pagination, bulk delete, thumbnails and metadata editing.</li><li>One shared picker supports inline multi-file upload, progress, search, folders, preview and clear-selection.</li><li>Brand fields store either an upload or a library URL; the URL wins when present.</li></ul><h2>Translations</h2><ul><li>Content copy is translated per section and per language in the editor.</li><li>Arabic is RTL; English, French, Spanish, German and Portuguese are LTR.</li><li>UI chrome uses manually authored Django catalogs. Never call a machine translation service.</li></ul><h2>Content health</h2><ul><li>One audit covers draft changes, missed schedules, missing SEO titles and descriptions, duplicate metadata, empty published pages, unknown sections and sitemap contradictions.</li><li>Internal links are checked across page sections, draft sections, reusable blocks, navigation, redirects, banners, email templates and product, article, story and service copy.</li><li>Media checks verify alt text, missing files and assets referenced by content; redirects detect loops, dead targets and rules that shadow live URLs.</li><li>Translation coverage reports every enabled locale that still falls back to English titles.</li><li>Safe bulk actions publish overdue schedules and generate meta descriptions from each page’s own copy; both are audited.</li><li>Export the full audit as JSON or CSV, or run <code>python manage.py content_health --fail-on critical</code> from a deploy hook.</li></ul><h2>Content lists</h2><ul><li>Projects, services, journal entries and products share bulk publish, draft, hide, feature, unfeature and delete.</li><li>Subscribers, tickets and service requests share status/priority bulk workbench actions.</li><li>Row checkboxes use an external form reference; row delete forms are never nested.</li></ul>
 <div class="pager"><a href="overview.html"><span>Start here</span>Overview</a><a href="deployment.html"><span>Operate</span>Deployment →</a></div>
 </article>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="PetShop" width="205" height="64"></a>
+      <a class="brand" href="index.html" aria-label="PetShop documentation home"><img class="brand-mark" src="assets/mark.svg" alt="" width="32" height="32"><span class="brand-word">PetShop</span></a>
       <p>A complete neighbourhood pet shop platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Documentation"><span>Manual</span><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-petshop.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/petshop/" target="_blank" rel="noopener">Buy PetShop</a><a href="https://petshop.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">Updates</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 PetShop. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-petshop.dakidarts.com" target="_blank" rel="noopener">demo-petshop.dakidarts.com</a></span></div>
 </footer>
 </main>
 </div>
+<div class="nav-scrim" data-nav-close aria-hidden="true"></div>
 <div class="search-modal" id="docsSearch" hidden>
   <div class="search-scrim" data-search-close></div>
   <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="docsSearchTitle">
@@ -88,5 +101,9 @@
     <div class="search-results" id="docsSearchResults"><p class="search-hint">Type a topic, feature or error message.</p></div>
   </div>
 </div>
-<script src="assets/docs.js" defer></script>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=3" defer></script>
 </body></html>

@@ -12,12 +12,18 @@
 <meta property="og:title" content="Reference">
 <meta property="og:description" content="Environment variables, management commands, webhook routes, health endpoints and API contracts.">
 <meta property="og:url" content="https://petshop.dakidarts.com/reference.html">
-<meta property="og:image" content="https://petshop.dakidarts.com/assets/preview.jpg">
+<meta property="og:image" content="https://petshop.dakidarts.com/assets/storefront-dark.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#007a55">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#344f1d">
+<link rel="icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="shortcut icon" href="assets/favicon.svg?v=4" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon" sizes="any">
+<link rel="apple-touch-icon" href="assets/petshop-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap">
 <script>try{var t=localStorage.getItem('petshop-docs-theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
-<link rel="stylesheet" href="assets/docs.css">
+<link rel="stylesheet" href="assets/docs.css?v=4">
 </head>
 <body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -25,8 +31,8 @@
   <div class="topbar-inner">
     <button class="mobile-nav-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
     <a class="brand" href="index.html" aria-label="PetShop documentation home">
-      <img class="brand-logo brand-logo--light" src="assets/logo.svg" alt="PetShop" width="205" height="64">
-      <img class="brand-logo brand-logo--dark" src="assets/logo.svg" alt="" aria-hidden="true" width="205" height="64">
+      <img class="brand-mark" src="assets/mark.svg" alt="" width="32" height="32">
+      <span class="brand-word">PetShop</span>
       <span class="brand-docs">Documentation</span>
     </a>
     <nav class="topnav" aria-label="Primary">
@@ -46,7 +52,7 @@
 <aside class="docs-side" id="docsNav" aria-label="Documentation navigation">
   <div class="side-head"><span>Manual</span><button class="side-close" type="button" data-nav-close aria-label="Close documentation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
   <button class="side-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Search the manual</span><kbd>⌘K</kbd></button>
-  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html" class="is-active">Reference</a></div></nav>
+  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">One-click updates</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html" class="is-active">Reference</a></div></nav>
   <div class="side-card">
     <span class="side-card-kicker">Live product</span>
     <strong>Walk the full studio.</strong>
@@ -62,28 +68,32 @@
 <h1>Reference</h1>
 
 <p class="lede">The operational reference for a PetShop installation.</p>
-<h2>Environment</h2><div class="table-wrap"><table><thead><tr><th>Variable</th><th>Purpose</th></tr></thead><tbody><tr><td><code>PETSHOP_ENV</code></td><td>development or production; production enables secure defaults</td></tr><tr><td><code>PETSHOP_EDITION</code></td><td>dakidarts, codester or demo</td></tr><tr><td><code>PETSHOP_VERSION</code></td><td>version reported by health and license requests</td></tr><tr><td><code>DJANGO_SECRET_KEY</code></td><td>Django secret and default encryption fallback</td></tr><tr><td><code>DJANGO_ALLOWED_HOSTS</code></td><td>comma-separated host names</td></tr><tr><td><code>SITE_URL</code></td><td>canonical HTTPS origin</td></tr><tr><td><code>CSRF_TRUSTED_ORIGINS</code></td><td>trusted HTTPS origins</td></tr><tr><td><code>POSTGRES_*</code></td><td>production database configuration</td></tr><tr><td><code>EMAIL_WEBHOOK_ALLOW_UNSIGNED</code></td><td>local-only unsigned webhook setup</td></tr><tr><td><code>PETSHOP_FIELD_ENCRYPTION_KEY</code></td><td>encrypt provider secrets and CloudFront keys</td></tr><tr><td><code>LICENSE_ENFORCEMENT</code></td><td>dakidarts only; absent in Codester/demo archives</td></tr></tbody></table></div><h2>Commands</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody><tr><td><code>seed_petshop</code></td><td>Idempotent demo content and settings seed</td></tr><tr><td><code>send_scheduled_campaigns</code></td><td>Send due scheduled campaigns</td></tr><tr><td><code>validate_license</code></td><td>Revalidate the active Dakid Arts license</td></tr><tr><td><code>petshop_preflight</code></td><td>Production readiness report; <code>--strict</code> fails warnings</td></tr><tr><td><code>build_release</code></td><td>Clean tracked-files source zip with manifest</td></tr><tr><td><code>build_distribution</code></td><td>Edition-specific archives via scripts/build_distribution.py</td></tr></tbody></table></div><h2>Webhooks</h2><div class="table-wrap"><table><thead><tr><th>Route</th><th>Provider</th></tr></thead><tbody><tr><td><code>/webhooks/payments/stripe/</code></td><td>Stripe</td></tr><tr><td><code>/webhooks/payments/paypal/</code></td><td>PayPal</td></tr><tr><td><code>/webhooks/payments/flutterwave/</code></td><td>Flutterwave</td></tr><tr><td><code>/webhooks/email/mailgun/</code></td><td>Mailgun</td></tr><tr><td><code>/webhooks/email/sendgrid/</code></td><td>SendGrid</td></tr><tr><td><code>/webhooks/email/postmark/</code></td><td>Postmark</td></tr><tr><td><code>/webhooks/email/resend/</code></td><td>Resend</td></tr><tr><td><code>/webhooks/email/brevo/</code></td><td>Brevo</td></tr></tbody></table></div><h2>Health</h2><pre><code>GET /health/                 JSON: database, storage, edition, version
+<h2>Environment</h2><div class="table-wrap"><table><thead><tr><th>Variable</th><th>Purpose</th></tr></thead><tbody><tr><td><code>PETSHOP_ENV</code></td><td>development or production; production enables secure defaults</td></tr><tr><td><code>PETSHOP_EDITION</code></td><td>dakidarts, codester or demo</td></tr><tr><td><code>PETSHOP_VERSION</code></td><td>version reported by health and license requests</td></tr><tr><td><code>DJANGO_SECRET_KEY</code></td><td>Django secret and default encryption fallback</td></tr><tr><td><code>DJANGO_ALLOWED_HOSTS</code></td><td>comma-separated host names</td></tr><tr><td><code>SITE_URL</code></td><td>canonical HTTPS origin</td></tr><tr><td><code>CSRF_TRUSTED_ORIGINS</code></td><td>trusted HTTPS origins</td></tr><tr><td><code>POSTGRES_*</code></td><td>production database configuration</td></tr><tr><td><code>EMAIL_WEBHOOK_ALLOW_UNSIGNED</code></td><td>local-only unsigned webhook setup</td></tr><tr><td><code>PETSHOP_FIELD_ENCRYPTION_KEY</code></td><td>encrypt provider secrets and CloudFront keys</td></tr><tr><td><code>LICENSE_ENFORCEMENT</code></td><td>dakidarts only; absent in Codester/demo archives</td></tr><tr><td><code>PETSHOP_UPDATE_APPLY_ENABLED</code></td><td>Allow one-click release installs; default 1</td></tr><tr><td><code>PETSHOP_UPDATE_RESTART_COMMAND</code></td><td>Optional command run after a successful update</td></tr><tr><td><code>PETSHOP_UPDATE_MAX_MB</code></td><td>Maximum release archive size; default 80</td></tr></tbody></table></div><h2>Commands</h2><div class="table-wrap"><table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody><tr><td><code>seed_petshop</code></td><td>Idempotent demo content and settings seed</td></tr><tr><td><code>send_scheduled_campaigns</code></td><td>Send due scheduled campaigns</td></tr><tr><td><code>validate_license</code></td><td>Revalidate the active Dakidarts® license</td></tr><tr><td><code>check_license --check-updates</code></td><td>Refresh license state and release metadata without opening the console</td></tr><tr><td><code>check_support_sla</code></td><td>Notify the team once when an open ticket passes its first-response SLA</td></tr><tr><td><code>content_health</code></td><td>Audit drafts, schedules, SEO, links, media, redirects and translations; <code>--fail-on critical</code> gates a deploy</td></tr><tr><td><code>send_booking_reminders</code></td><td>Email confirmed appointments inside the reminder window</td></tr><tr><td><code>petshop_preflight</code></td><td>Production readiness report; <code>--strict</code> fails warnings</td></tr><tr><td><code>build_release</code></td><td>Clean tracked-files source zip with manifest</td></tr><tr><td><code>build_distribution</code></td><td>Edition-specific archives via scripts/build_distribution.py</td></tr></tbody></table></div><h2>Webhooks</h2><div class="table-wrap"><table><thead><tr><th>Route</th><th>Provider</th></tr></thead><tbody><tr><td><code>/webhooks/payments/stripe/</code></td><td>Stripe</td></tr><tr><td><code>/webhooks/payments/paypal/</code></td><td>PayPal</td></tr><tr><td><code>/webhooks/payments/flutterwave/</code></td><td>Flutterwave</td></tr><tr><td><code>/webhooks/email/mailgun/</code></td><td>Mailgun</td></tr><tr><td><code>/webhooks/email/sendgrid/</code></td><td>SendGrid</td></tr><tr><td><code>/webhooks/email/postmark/</code></td><td>Postmark</td></tr><tr><td><code>/webhooks/email/resend/</code></td><td>Resend</td></tr><tr><td><code>/webhooks/email/brevo/</code></td><td>Brevo</td></tr></tbody></table></div><h2>Health</h2><pre><code>GET /health/                 JSON: database, storage, edition, version
 GET /space/health/           Human platform diagnostics
 GET /sitemap.xml             Public CMS and object URLs
 GET /manifest.webmanifest    PWA manifest
-GET /robots.txt              Crawl rules</code></pre><h2>Email tracking</h2><div class="table-wrap"><table><thead><tr><th>Route</th><th>Purpose</th></tr></thead><tbody><tr><td><code>/t/o/&lt;token&gt;/</code></td><td>Open pixel</td></tr><tr><td><code>/t/c/&lt;token&gt;/?url=…</code></td><td>Click redirect</td></tr><tr><td><code>/newsletter/confirm/&lt;token&gt;/</code></td><td>Confirm subscription</td></tr><tr><td><code>/newsletter/unsubscribe/&lt;token&gt;/</code></td><td>Unsubscribe</td></tr></tbody></table></div>
+GET /robots.txt              Crawl rules
+GET /space/updates/          Dakidarts® release centre
+POST /space/updates/check/   Refresh the LicenseHub release manifest
+POST /space/updates/apply/   Verify, back up, apply, migrate and record</code></pre><h2>Email tracking</h2><div class="table-wrap"><table><thead><tr><th>Route</th><th>Purpose</th></tr></thead><tbody><tr><td><code>/t/o/&lt;token&gt;/</code></td><td>Open pixel</td></tr><tr><td><code>/t/c/&lt;token&gt;/?url=…</code></td><td>Click redirect</td></tr><tr><td><code>/newsletter/confirm/&lt;token&gt;/</code></td><td>Confirm subscription</td></tr><tr><td><code>/newsletter/unsubscribe/&lt;token&gt;/</code></td><td>Unsubscribe</td></tr></tbody></table></div>
 <div class="pager"><a href="overview.html"><span>Start here</span>Overview</a><a href="deployment.html"><span>Operate</span>Deployment →</a></div>
 </article>
 </div>
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="PetShop" width="205" height="64"></a>
+      <a class="brand" href="index.html" aria-label="PetShop documentation home"><img class="brand-mark" src="assets/mark.svg" alt="" width="32" height="32"><span class="brand-word">PetShop</span></a>
       <p>A complete neighbourhood pet shop platform for Django.</p>
     </div>
     <nav class="footer-col" aria-label="Documentation"><span>Manual</span><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a></nav>
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-petshop.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/petshop/" target="_blank" rel="noopener">Buy PetShop</a><a href="https://petshop.dakidarts.com/sitemap.xml">Sitemap</a></div>
-    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="updates.html">Updates</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
   </div>
   <div class="footer-bottom"><span>© 2026 PetShop. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-petshop.dakidarts.com" target="_blank" rel="noopener">demo-petshop.dakidarts.com</a></span></div>
 </footer>
 </main>
 </div>
+<div class="nav-scrim" data-nav-close aria-hidden="true"></div>
 <div class="search-modal" id="docsSearch" hidden>
   <div class="search-scrim" data-search-close></div>
   <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="docsSearchTitle">
@@ -92,5 +102,9 @@ GET /robots.txt              Crawl rules</code></pre><h2>Email tracking</h2><div
     <div class="search-results" id="docsSearchResults"><p class="search-hint">Type a topic, feature or error message.</p></div>
   </div>
 </div>
-<script src="assets/docs.js" defer></script>
+<div class="lightbox" id="shotLightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button type="button" data-lightbox-close aria-label="Close screenshot preview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+  <img src="" alt="">
+</div>
+<script src="assets/docs.js?v=3" defer></script>
 </body></html>
